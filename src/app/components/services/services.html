@@ -1,0 +1,86 @@
+<div class="services-wrapper">
+
+  <!-- HERO SECTION -->
+  <div class="hero">
+    <h1>Luxury Salon Services</h1>
+    <p>Experience beauty like never before</p>
+  </div>
+
+  <!-- SERVICES SECTION -->
+  <div class="services-container">
+
+    <!-- Categories -->
+    <div class="categories">
+      <button 
+        *ngFor="let cat of categories"
+        [class.active]="selectedCategory === cat"
+        (click)="selectCategory(cat)">
+        {{ cat }}
+      </button>
+    </div>
+
+    <!-- Grid -->
+    <div class="services-grid">
+
+      <div 
+        class="card"
+        *ngFor="let s of services[selectedCategory]"
+        (click)="openService(s)"> <!-- ✅ CLICK TO OPEN POPUP -->
+
+        <div class="img-box">
+          <img [src]="s.img" alt="service">
+        </div>
+
+        <div class="card-body">
+          <h3>{{ s.name }}</h3>
+          <p>₹{{ s.price }}</p>
+
+          <!-- ✅ STOP POPUP ON BUTTON CLICK -->
+          <button 
+            routerLink="/booking"
+            (click)="$event.stopPropagation()">
+            Book Now
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- 🔥 SERVICE POPUP -->
+<div 
+  class="popup-overlay" 
+  *ngIf="selectedService"
+  (click)="closePopup()">  <!-- ✅ CLOSE ON OUTSIDE CLICK -->
+
+  <div 
+    class="popup"
+    (click)="$event.stopPropagation()"> <!-- ✅ PREVENT CLOSE WHEN CLICK INSIDE -->
+
+    <!-- Close Button -->
+    <span class="close" (click)="closePopup()">×</span>
+
+    <!-- Image -->
+    <img [src]="selectedService.img" alt="service">
+
+    <!-- Details -->
+    <h2>{{ selectedService.name }}</h2>
+    <p class="price">₹{{ selectedService.price }}</p>
+
+    <p class="desc">
+      Experience premium salon service with expert professionals and top-quality products.
+    </p>
+
+    <!-- Action -->
+    <button routerLink="/booking" (click)="closePopup()">
+      Book Now
+    </button>
+
+  </div>
+
+</div>

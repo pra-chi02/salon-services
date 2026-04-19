@@ -1,0 +1,35 @@
+.summary-container {
+  max-width: 400px;
+  margin: 50px auto;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.summary-container h2 {
+  color: #ff4081;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: left;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.card p {
+  margin: 8px 0;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+
+  background: linear-gradient(45deg, #ff4081, #ff80ab);
+  color: white;
+  cursor: pointer;
+}

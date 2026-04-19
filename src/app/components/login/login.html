@@ -1,0 +1,55 @@
+<div class="login-container">
+
+  <h2>Welcome Back 👋</h2>
+
+  <form (ngSubmit)="login()" #form="ngForm">
+
+    <!-- Username -->
+    <div class="form-group">
+      <input 
+        type="text" 
+        placeholder="Username"
+        [(ngModel)]="username"
+        name="username"
+        required
+        #user="ngModel">
+
+      <small *ngIf="user.invalid && user.touched">
+        Username is required
+      </small>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <input 
+        type="password" 
+        placeholder="Password"
+        [(ngModel)]="password"
+        name="password"
+        required
+        #pass="ngModel">
+
+      <small *ngIf="pass.invalid && pass.touched">
+        Password is required
+      </small>
+    </div>
+
+    <!-- Button -->
+    <button type="submit" [disabled]="form.invalid">
+      Login
+    </button>
+
+  </form>
+
+  <!-- Error -->
+  <p class="error" *ngIf="error">
+    Invalid credentials
+  </p>
+
+  <!-- Signup Link -->
+  <p class="switch">
+    Don't have an account?
+    <a routerLink="/signup">Sign Up</a>
+  </p>
+
+</div>

@@ -1,0 +1,66 @@
+<div class="auth-wrapper">
+
+  <!-- LEFT IMAGE / BRAND -->
+  <div class="auth-left">
+    <h1>SalonPro</h1>
+    <p>Luxury Beauty Experience</p>
+  </div>
+
+  <!-- RIGHT FORM -->
+  <div class="auth-container">
+
+    <h2>Create Account</h2>
+
+    <form #form="ngForm" (ngSubmit)="signup()">
+
+      <!-- USERNAME -->
+      <div class="form-group">
+        <input 
+          type="text" 
+          placeholder="Username"
+          [(ngModel)]="username"
+          name="username"
+          required
+          #user="ngModel">
+
+        <small *ngIf="user.invalid && user.touched">
+          Username required
+        </small>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="form-group">
+        <input 
+          type="password" 
+          placeholder="Password"
+          [(ngModel)]="password"
+          name="password"
+          required
+          minlength="4"
+          #pass="ngModel">
+
+        <small *ngIf="pass.invalid && pass.touched">
+          Min 4 characters
+        </small>
+      </div>
+
+      <!-- BUTTON -->
+      <button type="submit" [disabled]="form.invalid">
+        Sign Up
+      </button>
+
+    </form>
+
+    <!-- MESSAGES -->
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <p class="success" *ngIf="success">{{ success }}</p>
+
+    <!-- LOGIN LINK -->
+    <p class="switch">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+
+  </div>
+
+</div>

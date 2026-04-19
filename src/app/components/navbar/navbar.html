@@ -1,0 +1,76 @@
+<nav class="navbar">
+
+  <!-- Logo -->
+  <div class="logo">
+    <h2>Salon<span>Pro</span></h2>
+  </div>
+
+  <!-- Menu -->
+  <ul class="nav-links" [class.active]="menuOpen">
+
+    <li>
+      <a routerLink="" routerLinkActive="active" (click)="closeMenu()">Home</a>
+    </li>
+
+    <li>
+      <a routerLink="/services" routerLinkActive="active" (click)="closeMenu()">Services</a>
+    </li>
+
+    <!-- ✅ NEW CONTACT -->
+    <li>
+      <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">
+        Contact
+      </a>
+    </li>
+
+    <!-- Booking -->
+    <li>
+      <a 
+        routerLink="/booking"
+        routerLinkActive="active"
+        (click)="handleBookingClick($event); closeMenu()">
+        Booking
+      </a>
+    </li>
+
+  </ul>
+
+  <!-- Right Section -->
+  <div class="right-section">
+
+    <!-- ✅ PROFILE DROPDOWN -->
+    <div class="profile" *ngIf="isLoggedIn" (click)="toggleDropdown()">
+
+      <div class="user-box">
+        👤 {{ username }}
+      </div>
+
+      <!-- Dropdown -->
+      <div class="dropdown" *ngIf="dropdownOpen">
+
+        <a routerLink="/booking" (click)="closeMenu()">My Bookings</a>
+
+        <a routerLink="/contact" (click)="closeMenu()">Support</a>
+
+        <a (click)="logout()">Logout</a>
+
+      </div>
+
+    </div>
+
+    <!-- Login -->
+    <button 
+      *ngIf="!isLoggedIn"
+      routerLink="/login"
+      class="cta">
+      Login
+    </button>
+
+    <!-- Mobile Menu -->
+    <div class="menu-toggle" (click)="toggleMenu()">
+      ☰
+    </div>
+
+  </div>
+
+</nav>

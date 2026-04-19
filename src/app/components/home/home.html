@@ -1,0 +1,64 @@
+<!-- HERO -->
+<section class="hero">
+
+  <div class="slider">
+    <div 
+      class="slide"
+      *ngFor="let img of images; let i = index"
+      [class.active]="i === currentIndex">
+
+      <img [src]="img">
+
+      <div class="overlay">
+        <h1 class="fade-up">SalonPro</h1>
+        <p class="fade-up delay-1">Luxury Beauty Experience</p>
+
+        <div class="hero-buttons fade-up delay-2">
+          <button routerLink="/booking">Book Appointment</button>
+          <button class="outline" routerLink="/services">Explore Services</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+<!-- SERVICES -->
+<section class="lux-services reveal">
+
+  <h2>Our Expertise</h2>
+
+  <div class="lux-grid">
+
+    <div class="lux-card" *ngFor="let item of serviceList">
+      <img [src]="item.img">
+      <div class="lux-overlay">
+        <h3>{{ item.name }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- EXPERIENCE -->
+<section class="experience reveal">
+
+  <div class="exp-text">
+    <h2>Crafting Beauty with Precision</h2>
+    <p>
+      Experience world-class salon services with premium products and expert stylists.
+    </p>
+  </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="cta-section reveal">
+  <h2>Ready to Transform?</h2>
+  <button routerLink="/booking">Book Now</button>
+</section>

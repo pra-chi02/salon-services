@@ -1,0 +1,244 @@
+/* WRAPPER */
+.services-wrapper {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* HERO */
+.hero {
+  height: 50vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+
+  background: linear-gradient(
+      rgba(0,0,0,0.6),
+      rgba(0,0,0,0.6)
+    ),
+    url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9');
+
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.hero p {
+  margin-top: 10px;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* CONTAINER */
+.services-container {
+  padding: 50px 20px;
+  background: #f9f9f9;
+}
+
+/* CATEGORY BUTTONS */
+.categories {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.categories button {
+  margin: 6px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 30px;
+  background: rgba(0,0,0,0.05);
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.categories button.active {
+  background: linear-gradient(45deg, #ff4081, #ff80ab);
+  color: white;
+  box-shadow: 0 5px 15px rgba(255,64,129,0.3);
+}
+
+/* GRID */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+/* CARD */
+.card {
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: 0.4s ease;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+/* IMAGE BOX */
+.img-box {
+  height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f5f5f5;
+}
+
+/* IMAGE FULL SHOW */
+.img-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* BODY */
+.card-body {
+  padding: 18px;
+  text-align: center;
+  flex-grow: 1;
+}
+
+.card-body h3 {
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.card-body p {
+  color: #ff4081;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* BUTTON */
+.card-body button {
+  margin-top: auto;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(45deg, #ff4081, #ff80ab);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card-body button:hover {
+  transform: scale(1.05);
+}
+
+/* ================= POPUP ================= */
+
+/* OVERLAY */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+}
+
+/* POPUP BOX */
+.popup {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+
+  position: relative;
+  animation: popupFade 0.3s ease;
+}
+
+/* POPUP IMAGE */
+.popup img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+/* TEXT */
+.popup h2 {
+  margin-bottom: 10px;
+}
+
+.popup .price {
+  color: #ff4081;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.popup .desc {
+  font-size: 14px;
+  color: #555;
+}
+
+/* BUTTON */
+.popup button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(45deg, #ff4081, #ff80ab);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.popup button:hover {
+  transform: scale(1.05);
+}
+
+/* CLOSE BUTTON */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* ANIMATION */
+@keyframes popupFade {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .popup {
+    padding: 20px;
+  }
+}
